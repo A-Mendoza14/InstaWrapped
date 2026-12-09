@@ -1,12 +1,22 @@
-
 from connections import ConnectionAnalyzer
+from database import session
+from models import User, Follower
 
-followers = ["alexis", "sam", "jacob", "alexis_spam"]
-following = ["alexis", "sam", "jacob"]
+# Get followers from database
+followers = [
+    user.user_name
+    for user in session.query(User).join(
+        Follower, User.id == Follower.follower_id
+    ).filter(Follower.user_id == 1).all()
+]
 
-analyzer = ConnectionAnalyzer(followers, following)
+# Get following from database
+following = [
+    user.user_name
+    for user in session.query(User).join(
+        Follower, User.id == Follower.user_id
+    ).filter(Follower.follower_id == 1).all()
+]
 
-stats = analyzer.get_connection_stats()
-
-for key, value in stats.items():
-    print(f"{key}: {value}")
+# Analyze connections
+print(ConnectionAnalyzer(followers, following).get_connection_stats())
