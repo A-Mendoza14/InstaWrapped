@@ -3,9 +3,9 @@ Code to fill the database with sample data.
 Run once on an empty database: python fill_data.py
 """
 
-from database import init_db, session
+from models import ActivitySession, Content, Follower, Message, User
 
-from models import Activity_session, Content, Followers, Message, User
+from datetime import datetime
 
 # Initialize our database
 
@@ -30,6 +30,7 @@ USERS = [
 
 # follower_id follows user_id (everyone here follows the account owner, user 1)
 FOLLOWERS = [
+    # Accounts that follow user
     Follower(follower_id=2, user_id=1),
     Follower(follower_id=3, user_id=1),
     Follower(follower_id=4, user_id=1),
@@ -37,6 +38,17 @@ FOLLOWERS = [
     Follower(follower_id=6, user_id=1),
     Follower(follower_id=7, user_id=1),
     Follower(follower_id=8, user_id=1),
+
+    # accounts user 1 follows
+    Follower(follower_id=1, user_id=2),
+    Follower(follower_id=1, user_id=3),
+    Follower(follower_id=1, user_id=4),
+    Follower(follower_id=1, user_id=5),
+    Follower(follower_id=1, user_id=6),
+    Follower(follower_id=1, user_id=7),
+    Follower(follower_id=1, user_id=9),   # goalcentral
+    Follower(follower_id=1, user_id=10),  # beatlabstudio
+    Follower(follower_id=1, user_id=11)
 ]
 
 # user_id is the creator of the post; post_time is UTC and can be missing,
@@ -44,66 +56,66 @@ FOLLOWERS = [
 CONTENT = [
     Content(content_id=1, user_id=9, post_time=datetime(2026, 3, 14, 19, 42, 10),
             content="https://www.instagram.com/p/DsTpkr0cStY/", caption="What a goal! ⚽🔥",
-            likes=8421, comments=214, shares=96),
+            category="Sports", likes=8421, comments=214, shares=96),
     Content(content_id=2, user_id=9, post_time=datetime(2026, 4, 2, 21, 5, 33),
             content="https://www.instagram.com/reel/DI0b3jRtaWr/", caption="Derby day is here ⚽ #fyp",
-            likes=15230, comments=480, shares=311),
+            category="Sports", likes=15230, comments=480, shares=311),
     Content(content_id=3, user_id=9, post_time=datetime(2026, 5, 21, 17, 30, 0),
             content="https://www.instagram.com/reel/D1F8ResqEDu/", caption="That save though 🧤",
-            likes=6120, comments=150, shares=88),
+            category="Sports", likes=6120, comments=150, shares=88),
     Content(content_id=4, user_id=9, post_time=datetime(2026, 9, 12, 20, 15, 47),
             content="https://www.instagram.com/p/D4qWB8dWKnH/", caption="Matchday vibes",
-            likes=3904, comments=77, shares=42),
+            category="Sports", likes=3904, comments=77, shares=42),
     Content(content_id=5, user_id=9, post_time=datetime(2026, 11, 7, 22, 48, 2),
             content="https://www.instagram.com/reel/DfDNxSIvPZZ/", caption="Full time, and what a game #reels",
-            likes=11877, comments=302, shares=190),
+            category="Sports", likes=11877, comments=302, shares=190),
     Content(content_id=6, user_id=10, post_time=datetime(2026, 4, 18, 3, 11, 29),
             content="https://www.instagram.com/reel/DHgaKwVJ7fa/", caption="Late night mixing 🎧",
-            likes=2210, comments=64, shares=31),
+            category="Music", likes=2210, comments=64, shares=31),
     Content(content_id=7, user_id=10, post_time=datetime(2026, 6, 5, 15, 22, 18),
             content="https://www.instagram.com/p/DUVsWmflzdE/", caption="New beat just dropped 🎶 #explore",
-            likes=4785, comments=120, shares=85),
+            category="Music", likes=4785, comments=120, shares=85),
     Content(content_id=8, user_id=10, post_time=datetime(2026, 8, 29, 1, 47, 55),
             content="https://www.instagram.com/reel/DC9qEwjky40/", caption="Which sample should I flip next?",
-            likes=1932, comments=211, shares=17),
+            category="Music", likes=1932, comments=211, shares=17),
     Content(content_id=9, user_id=10, post_time=datetime(2026, 10, 16, 14, 9, 40),
             content="https://www.instagram.com/p/D63fFKcZjR4/", caption=None,
-            likes=1340, comments=25, shares=9),
+            category="Music", likes=1340, comments=25, shares=9),
     Content(content_id=10, user_id=11, post_time=datetime(2026, 5, 9, 23, 58, 12),
             content="https://www.instagram.com/reel/DXlD6gNCFba/", caption="Clutch of the year 🎮 #fyp #viral",
-            likes=24510, comments=733, shares=540),
+            category="Gaming", likes=24510, comments=733, shares=540),
     Content(content_id=11, user_id=11, post_time=datetime(2026, 7, 23, 18, 33, 21),
             content="https://www.instagram.com/reel/DkTj0rLGlko/", caption="1v4 and somehow won",
-            likes=18344, comments=590, shares=402),
+            category="Gaming", likes=18344, comments=590, shares=402),
     Content(content_id=12, user_id=11, post_time=datetime(2026, 10, 3, 20, 41, 9),
             content="https://www.instagram.com/reel/DU8JZpDE0iG/", caption="That ending though 😭",
-            likes=9200, comments=340, shares=128),
+            category="Gaming", likes=9200, comments=340, shares=128),
     Content(content_id=13, user_id=12, post_time=datetime(2026, 3, 30, 12, 5, 0),
             content="https://www.instagram.com/p/D4Y9OJFLJOq/", caption="Monday energy 💀",
-            likes=5600, comments=98, shares=120),
+            category="Memes", likes=5600, comments=98, shares=120),
     Content(content_id=14, user_id=12, post_time=datetime(2026, 9, 28, 8, 17, 44),
             content="https://www.instagram.com/reel/DThf4VucSmE/", caption="Nobody: ... Me at 3am:",
-            likes=31990, comments=1204, shares=2655),
+            category="Memes", likes=31990, comments=1204, shares=2655),
     Content(content_id=15, user_id=13, post_time=datetime(2026, 6, 14, 16, 25, 31),
             content="https://www.instagram.com/reel/DEPFjbD0kH8/",
             caption="Me pretending I understood the assignment 😂 #trending",
-            likes=45200, comments=1980, shares=4120),
+            category="Memes", likes=45200, comments=1980, shares=4120),
     Content(content_id=16, user_id=13, post_time=datetime(2026, 11, 19, 9, 0, 12),
             content="https://www.instagram.com/p/DfribxUdl7d/", caption="The group chat right now",
-            likes=12750, comments=455, shares=880),
+            category="Memes", likes=12750, comments=455, shares=880),
     Content(content_id=17, user_id=6, post_time=datetime(2026, 8, 10, 10, 12, 36),
             content="https://www.instagram.com/p/DMXGjtEkDnN/", caption="Golden hour 🌅",
-            likes=410, comments=23, shares=2),
+            category="Lifestyle", likes=410, comments=23, shares=2),
     Content(content_id=18, user_id=7, post_time=datetime(2026, 7, 4, 13, 50, 8),
             content="https://www.instagram.com/p/DXTPyLsxPFk/", caption="Coffee first ☕",
-            likes=275, comments=11, shares=1),
+            category="Lifestyle", likes=275, comments=11, shares=1),
     Content(content_id=19, user_id=2, post_time=datetime(2026, 10, 25, 11, 30, 45),
             content="https://www.instagram.com/p/DOCj2ISaJiH/", caption="Weekend mode: on ✨",
-            likes=512, comments=38, shares=4),
+            category="Lifestyle", likes=512, comments=38, shares=4),
     Content(content_id=20, user_id=9, post_time=None,
             content="https://www.instagram.com/reel/DOool8DklZD/",
             caption="Unreal finish from outside the box 😮",
-            likes=7305, comments=181, shares=77),
+            category="Sports", likes=7305, comments=181, shares=77),
 ]
 
 # Listed oldest to newest: a higher message_id means a later message.
@@ -171,5 +183,3 @@ def seed_db(session):
     session.add_all(MESSAGES)
     session.add_all(ACTIVITY_SESSIONS)
     session.commit()
-
-init_db()
