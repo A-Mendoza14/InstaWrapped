@@ -34,7 +34,7 @@ def present_data(session: Session, user_id: int = CURRENT_USER_ID):
     content_analysis = ContentAnalyzer(content_rows)
     print(content_analysis.get_total_content())
 
-    input("Next, lets see your top 5 creators!")
+    input("Next, let's see your top 5 creators!")
     top_creators = content_analysis.get_top_creators()
     for creator_id, count in top_creators:
         creator = session.get(User, creator_id)
@@ -59,11 +59,6 @@ def main():
     init_db()
 
     with Session(engine) as session:
-        # print(engine.url)
-        # print("users:", session.scalar(select(func.count()).select_from(User)))
-        # print("follower rows:", session.scalar(select(func.count()).select_from(Follower)))
-        # for row in session.scalars(select(Follower).limit(5)):
-        #     print(row.user_id, row.follower_id)
         present_data(session, CURRENT_USER_ID)
 
 if __name__ == "__main__":

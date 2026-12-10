@@ -44,4 +44,6 @@ class ContentAnalyzer:
     # Get top category
     def get_top_category(self):
         categories = [item.category for item in self.content]
+        if not categories:
+            return None
         return Counter(categories).most_common(1)[0][0]
